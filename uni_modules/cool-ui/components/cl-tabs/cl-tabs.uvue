@@ -12,7 +12,7 @@
 			pt.className
 		]"
 		:style="{
-			height: parseRpx(height!)
+			height: getUnit(height)
 		}"
 	>
 		<scroll-view
@@ -30,7 +30,7 @@
 					:key="index"
 					:class="[pt.item?.className]"
 					:style="{
-						padding: `0 ${parseRpx(gutter)}`
+						padding: `0 ${getUnit(gutter)}`
 					}"
 					@tap="change(index)"
 				>
@@ -42,6 +42,7 @@
 										item.isActive && color == '' && unColor == '',
 										showSlider ? 'text-white' : 'text-primary-500'
 									],
+									[item.disabled, 'opacity-30'],
 									pt.text?.className
 								])
 							}"
@@ -72,7 +73,7 @@
 
 <script lang="ts" setup>
 import { type PropType, computed, getCurrentInstance, nextTick, onMounted, ref, watch } from "vue";
-import { isDark, isEmpty, isHarmony, isNull, parseClass, parsePt, parseRpx } from "@/cool";
+import { getUnit, isDark, isEmpty, isNull, parseClass, parsePt } from "@/.cool";
 import type { ClTabsItem, PassThroughProps } from "../../types";
 
 // 定义标签类型
@@ -105,7 +106,7 @@ const props = defineProps({
 	// 标签高度
 	height: {
 		type: [String, Number] as PropType<string | number>,
-		default: 80
+		default: 40
 	},
 	// 标签列表
 	list: {
@@ -120,7 +121,7 @@ const props = defineProps({
 	// 标签间隔
 	gutter: {
 		type: Number,
-		default: 30
+		default: 14
 	},
 	// 选中标签的颜色
 	color: {
@@ -225,6 +226,7 @@ function getColor(isActive: boolean) {
 	} else {
 		color = props.unColor;
 	}
+
 	return isEmpty(color) ? null : color;
 }
 
@@ -348,58 +350,53 @@ function getRects() {
 
 // 刷新tab区域的宽度和位置信息
 function refresh() {
-	setTimeout(
-		() => {
-			// 创建选择器查询
-			uni.createSelectorQuery()
-				// 作用域限定为当前组件
-				.in(proxy)
-				// 选择tab容器
-				.select(".cl-tabs")
-				// 获取容器的left和width
-				.boundingClientRect((node) => {
-					// 设置tab左侧偏移
-					tabLeft.value = (node as NodeInfo).left ?? 0;
-					// 设置tab宽度
-					tabWidth.value = (node as NodeInfo).width ?? 0;
+	nextTick(() => {
+		// 创建选择器查询
+		uni.createSelectorQuery()
+			// 作用域限定为当前组件
+			.in(proxy)
+			// 选择tab容器
+			.select(".cl-tabs")
+			// 获取容器的left和width
+			.boundingClientRect((node) => {
+				// 设置tab左侧偏移
+				tabLeft.value = (node as NodeInfo).left ?? 0;
+				// 设置tab宽度
+				tabWidth.value = (node as NodeInfo).width ?? 0;
 
-					// 获取所有标签的位置信息
-					getRects();
-				})
-				.exec();
-		},
-		isHarmony() ? 50 : 0
-	);
+				// 获取所有标签的位置信息
+				getRects();
+			})
+			.exec();
+	});
 }
 
-// 监听modelValue变化，更新active和位置
-watch(
-	computed(() => props.modelValue!),
-	(val: string | number) => {
-		// 更新当前选中标签
-		active.value = val;
-		// 更新下划线、滑块等位置
-		updatePosition();
-	},
-	{
-		// 立即执行一次
-		immediate: true
-	}
-);
-
-// 监听标签列表变化，刷新布局
-watch(
-	computed(() => props.list),
-	() => {
-		nextTick(() => {
-			refresh();
-		});
-	}
-);
-
-// 组件挂载时刷新布局，确保初始渲染正确
 onMounted(() => {
-	refresh();
+	// 监听modelValue变化，更新active和位置
+	watch(
+		computed(() => props.modelValue!),
+		(val: string | number) => {
+			// 更新当前选中标签
+			active.value = val;
+			// 更新下划线、滑块等位置
+			updatePosition();
+		},
+		{
+			// 立即执行一次
+			immediate: true
+		}
+	);
+
+	// 监听标签列表变化，刷新布局
+	watch(
+		computed(() => props.list),
+		() => {
+			refresh();
+		},
+		{
+			immediate: true
+		}
+	);
 });
 </script>
 
@@ -419,9 +416,9 @@ onMounted(() => {
 
 	&__line {
 		@apply bg-primary-500 rounded-md absolute;
-		height: 4rpx;
+		height: 2px;
 		width: 16px;
-		bottom: 2rpx;
+		bottom: 1px;
 		left: 0;
 		transition-property: transform;
 		transition-duration: 0.3s;

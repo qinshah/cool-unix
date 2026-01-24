@@ -19,7 +19,7 @@
 					v-if="noOptions"
 					:fixed="false"
 					:pt="{
-						className: '!h-[600rpx]'
+						className: '!h-[300px]'
 					}"
 				></cl-empty>
 
@@ -40,33 +40,24 @@
 					text
 					border
 					type="light"
-					:pt="{
-						className: 'flex-1 !rounded-xl h-[80rpx]'
-					}"
+					fluid
 					@tap="close"
 					>{{ cancelText }}</cl-button
 				>
-				<cl-button
-					v-if="showConfirm && !noOptions"
-					size="large"
-					:pt="{
-						className: 'flex-1 !rounded-xl h-[80rpx]'
-					}"
-					@tap="confirm"
-					>{{ confirmText }}</cl-button
-				>
+				<cl-button v-if="showConfirm && !noOptions" size="large" fluid @tap="confirm">{{
+					confirmText
+				}}</cl-button>
 			</view>
 		</view>
 	</cl-popup>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, type PropType, watch } from "vue";
+import { ref, computed, type PropType, watch, onMounted } from "vue";
 import type { ClSelectOption, ClSelectValue } from "../../types";
-import { isEmpty, isNull, parsePt, parseToObject } from "@/cool";
+import { isEmpty, isNull, parsePt, parseToObject, t } from "@/.cool";
 import type { ClSelectTriggerPassThrough } from "../cl-select-trigger/props";
 import type { ClPopupPassThrough } from "../cl-popup/props";
-import { t } from "@/locale";
 
 defineOptions({
 	name: "cl-select"
@@ -384,6 +375,9 @@ function clear() {
 
 // 确认选择
 function confirm() {
+	// 主动触发一次change事件，确保值正确
+	onChange(indexes.value);
+
 	// 根据列数返回单个值或数组
 	const val = getValue();
 
@@ -400,16 +394,26 @@ function confirm() {
 	close();
 }
 
-// 监听modelValue变化
-watch(
-	computed(() => props.modelValue),
-	(val: ClSelectValue) => {
-		setValue(val);
-	},
-	{
-		immediate: true
-	}
-);
+onMounted(() => {
+	// 监听modelValue变化
+	watch(
+		computed(() => props.modelValue),
+		(val: ClSelectValue) => {
+			setValue(val);
+		},
+		{
+			immediate: true
+		}
+	);
+
+	// 监听options变化，更新显示文本
+	watch(
+		computed(() => props.options),
+		() => {
+			updateText();
+		}
+	);
+});
 
 defineExpose({
 	open,
@@ -422,7 +426,7 @@ defineExpose({
 	&-popup {
 		&__op {
 			@apply flex flex-row items-center justify-center;
-			padding: 24rpx;
+			padding: 12px;
 		}
 	}
 }

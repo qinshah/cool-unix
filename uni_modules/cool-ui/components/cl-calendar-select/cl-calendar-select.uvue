@@ -35,21 +35,13 @@
 					text
 					border
 					type="light"
-					:pt="{
-						className: 'flex-1 !rounded-xl h-[80rpx]'
-					}"
+					fluid
 					@tap="close"
 					>{{ cancelText }}</cl-button
 				>
-				<cl-button
-					v-if="showConfirm"
-					size="large"
-					:pt="{
-						className: 'flex-1 !rounded-xl h-[80rpx]'
-					}"
-					@tap="confirm"
-					>{{ confirmText }}</cl-button
-				>
+				<cl-button v-if="showConfirm" size="large" fluid @tap="confirm">{{
+					confirmText
+				}}</cl-button>
 			</view>
 		</view>
 	</cl-popup>
@@ -58,10 +50,9 @@
 <script setup lang="ts">
 import { ref, computed, type PropType } from "vue";
 import type { ClCalendarDateConfig, ClCalendarMode } from "../../types";
-import { isEmpty, parsePt, parseToObject } from "@/cool";
+import { isEmpty, parsePt, parseToObject, t } from "@/.cool";
 import type { ClSelectTriggerPassThrough } from "../cl-select-trigger/props";
 import type { ClPopupPassThrough } from "../cl-popup/props";
-import { t } from "@/locale";
 import { useUi } from "../../hooks";
 
 defineOptions({
@@ -263,7 +254,7 @@ function confirm() {
 			return;
 		}
 
-		if (date.value.length != 2) {
+		if (date.value.length != 2 && props.mode == "range") {
 			ui.showToast({
 				message: t("请选择日期范围")
 			});
@@ -303,7 +294,7 @@ defineExpose({
 
 		&__op {
 			@apply flex flex-row items-center justify-center;
-			padding: 24rpx;
+			padding: 12px;
 		}
 	}
 }

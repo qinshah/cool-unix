@@ -41,7 +41,7 @@
 		<view v-if="showText && !isDisabled" class="cl-select-trigger__icon" @tap.stop="clear">
 			<cl-icon
 				name="close-circle-fill"
-				:size="32"
+				:size="16"
 				:pt="{ className: 'text-surface-400' }"
 			></cl-icon>
 		</view>
@@ -49,7 +49,7 @@
 		<view v-if="!isDisabled && !showText" class="cl-select-trigger__icon">
 			<cl-icon
 				:name="pt.icon?.name ?? arrowIcon"
-				:size="pt.icon?.size ?? 32"
+				:size="pt.icon?.size ?? 16"
 				:pt="{
 					className: `text-surface-400 ${pt.icon?.className}`
 				}"
@@ -61,10 +61,10 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import type { ClIconProps } from "../cl-icon/props";
-import { isDark, parseClass, parsePt } from "@/cool";
-import { t } from "@/locale";
+import { isDark, parseClass, parsePt, t } from "@/.cool";
 import type { PassThroughProps } from "../../types";
 import { useForm, useFormItem } from "../../hooks";
+import type { ClTextProps } from "../cl-text/props";
 
 defineOptions({
 	name: "cl-select-trigger"
@@ -122,7 +122,7 @@ type PassThrough = {
 	className?: string; // 根元素类名
 	icon?: ClIconProps; // 图标样式
 	placeholder?: PassThroughProps; // 占位符样式
-	text?: PassThroughProps; // 文本样式
+	text?: ClTextProps; // 文本样式
 };
 
 // 解析透传样式配置
@@ -150,8 +150,10 @@ function open() {
 .cl-select-trigger {
 	@apply flex flex-row items-center w-full box-border;
 	@apply border border-solid border-surface-200 rounded-lg bg-white;
-	height: 66rpx;
-	padding: 0 20rpx;
+	@apply duration-200;
+	transition-property: border-color;
+	height: 32px;
+	padding: 0 10px;
 
 	&__content {
 		flex: 1;
@@ -159,7 +161,7 @@ function open() {
 
 	&__icon {
 		@apply flex flex-row items-center justify-center;
-		padding-left: 20rpx;
+		padding-left: 10px;
 	}
 
 	&--disabled {

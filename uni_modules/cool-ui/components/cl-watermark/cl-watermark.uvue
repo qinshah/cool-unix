@@ -30,7 +30,7 @@ import {
 	shallowRef,
 	onUnmounted
 } from "vue";
-import { getDevicePixelRatio, isDark, parsePt, uuid } from "@/cool";
+import { getDevicePixelRatio, isDark, parsePt, uuid } from "@/.cool";
 import type { PassThroughProps } from "../../types";
 
 defineOptions({
@@ -163,10 +163,15 @@ function getContainerSize(): Promise<void> {
  * 绘制水印 - 使用Canvas
  */
 async function drawWatermark() {
+	// 等待渲染完成
 	await nextTick();
 
 	// 获取容器尺寸
 	await getContainerSize();
+
+	// 等待渲染完成
+	await nextTick();
+
 	if (containerWidth.value <= 0 || containerHeight.value <= 0) return;
 
 	uni.createCanvasContextAsync({

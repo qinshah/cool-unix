@@ -32,7 +32,7 @@
 					<cl-icon
 						v-if="icon != ''"
 						:name="icon"
-						:size="pt.icon?.size ?? 36"
+						:size="pt.icon?.size ?? 20"
 						:color="pt.icon?.color"
 						:pt="{
 							className: `mr-3 ${pt.icon?.className}`
@@ -54,6 +54,8 @@
 
 				<cl-text
 					v-if="label != ''"
+					:size="pt.label?.size"
+					:color="pt.label?.color"
 					:pt="{
 						className: parseClass([
 							'cl-list-item__label whitespace-nowrap overflow-visible',
@@ -81,7 +83,7 @@
 
 				<cl-icon
 					name="arrow-right-s-line"
-					:size="36"
+					:size="18"
 					:pt="{
 						className: parseClass([
 							'text-surface-400 ml-1 duration-200',
@@ -106,7 +108,7 @@
 		<cl-collapse
 			v-model="isCollapse"
 			:pt="{
-				className: parseClass(['p-[24rpx]', pt.collapse?.className])
+				className: parseClass(['p-3', pt.collapse?.className])
 			}"
 		>
 			<slot name="collapse"></slot>
@@ -124,10 +126,12 @@ import {
 	useSlots,
 	type PropType
 } from "vue";
-import { isAppIOS, isDark, isHarmony, parseClass, parsePt } from "@/cool";
+import { isAppIOS, isDark, isHarmony, parseClass, parsePt } from "@/.cool";
 import type { Justify, PassThroughProps } from "../../types";
 import type { ClIconProps } from "../cl-icon/props";
 import type { ClImageProps } from "../cl-image/props";
+import { useTouch } from "../../hooks";
+import type { ClTextProps } from "../cl-text/props";
 
 defineOptions({
 	name: "cl-list-item"
@@ -189,13 +193,14 @@ const props = defineProps({
 
 const { proxy } = getCurrentInstance()!;
 const slots = useSlots();
+const touch = useTouch();
 
 // 透传样式类型定义
 type PassThrough = {
 	className?: string; // 根元素类名
 	wrapper?: PassThroughProps; // 包裹容器样式
 	inner?: PassThroughProps; // 内部容器样式
-	label?: PassThroughProps; // 标签文本样式
+	label?: ClTextProps; // 标签文本样式
 	content?: PassThroughProps; // 内容区域样式
 	icon?: ClIconProps; // 图标样式
 	image?: ClImageProps; // 图片样式
@@ -278,6 +283,10 @@ const isHover = ref(false);
  * @param e 触摸事件对象
  */
 function onTouchStart(e: UniTouchEvent) {
+	// 注册触摸开始事件
+	touch.start(e);
+
+	// 设置点击态
 	isHover.value = true;
 
 	// 记录开始触摸位置
@@ -292,6 +301,9 @@ function onTouchStart(e: UniTouchEvent) {
  */
 function onTouchEnd() {
 	if (isHover.value) {
+		// 注册触摸结束事件
+		touch.end();
+
 		// 计算滑动阈值 - 取滑动区域一半和50px中的较小值
 		const threshold = swipe.width / 2 > 50 ? 50 : swipe.width / 2;
 		// 计算实际滑动距离
@@ -330,6 +342,14 @@ function onTouchCancel() {
  */
 function onTouchMove(e: UniTouchEvent) {
 	if (isHover.value) {
+		// 注册触摸移动事件
+		touch.move(e);
+
+		// 横向移动时才处理
+		if (touch.horizontal != 1) {
+			return;
+		}
+
 		// 计算滑动偏移量
 		const offsetX = (e.touches[0] as UniTouch).pageX - swipe.startX;
 
@@ -408,7 +428,7 @@ defineExpose({
 
 	&__inner {
 		@apply flex flex-row items-center;
-		padding: 24rpx;
+		padding: 12px;
 	}
 
 	&__content {
@@ -421,7 +441,7 @@ defineExpose({
 
 		&-left {
 			@apply left-full;
-			transform: translateX(1rpx);
+			transform: translateX(0.5px);
 		}
 
 		&-right {

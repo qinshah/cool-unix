@@ -11,18 +11,22 @@
 
 		<cl-footer>
 			<!-- #ifdef H5 -->
-			<cl-button type="primary" @click="previewImage">{{ t("预览图片") }}</cl-button>
+			<cl-button size="large" type="primary" @click="previewImage">{{
+				t("预览图片")
+			}}</cl-button>
 			<!-- #endif -->
 
 			<!-- #ifndef H5 -->
-			<cl-button type="primary" @click="saveImage">{{ t("保存图片") }}</cl-button>
+			<cl-button size="large" type="primary" @click="saveImage">{{
+				t("保存图片")
+			}}</cl-button>
 			<!-- #endif -->
 		</cl-footer>
 	</cl-page>
 </template>
 
 <script lang="ts" setup>
-import { t } from "@/locale";
+import { t } from "@/.cool";
 import { Canvas } from "@/uni_modules/cool-canvas";
 import { useUi } from "@/uni_modules/cool-ui";
 import { ref } from "vue";

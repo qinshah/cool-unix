@@ -72,10 +72,10 @@
         "distribute" : {
             "modules" : {},
             "icons" : {
-                "hdpi" : "docs/logo.png",
-                "xhdpi" : "docs/logo.png",
-                "xxhdpi" : "docs/logo.png",
-                "xxxhdpi" : "docs/logo.png"
+                "hdpi" : "static/logo.png",
+                "xhdpi" : "static/logo.png",
+                "xxhdpi" : "static/logo.png",
+                "xxxhdpi" : "static/logo.png"
             },
             "splashScreens" : {
                 "default" : {}

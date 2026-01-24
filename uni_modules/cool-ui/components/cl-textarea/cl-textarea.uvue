@@ -28,8 +28,9 @@
 			:disabled="readonly ?? isDisabled"
 			:placeholder="placeholder"
 			:placeholder-class="`text-surface-400 ${placeholderClass}`"
+			:placeholder-style="placeholderStyle"
 			:maxlength="maxlength"
-			:auto-focus="isFocus"
+			:focus="isFocusing"
 			:cursor="cursor"
 			:cursor-spacing="cursorSpacing"
 			:cursor-color="cursorColor"
@@ -51,8 +52,9 @@
 		/>
 
 		<cl-text
-			:pt="{ className: 'absolute right-2 bottom-2 text-xs text-surface-400' }"
 			v-if="showWordLimit"
+			:size="12"
+			:pt="{ className: 'absolute right-2 bottom-2 text-surface-400' }"
 			>{{ value.length }} / {{ maxlength }}</cl-text
 		>
 	</view>
@@ -60,11 +62,9 @@
 
 <script setup lang="ts">
 import { computed, nextTick, ref, watch, type PropType } from "vue";
-import { parsePt, parseRpx } from "@/cool";
 import type { PassThroughProps } from "../../types";
-import { isDark } from "@/cool";
-import { t } from "@/locale";
 import { useForm, useFormItem, useSize } from "../../hooks";
+import { getColor, getUnit, isDark, parsePt, t } from "@/.cool";
 
 defineOptions({
 	name: "cl-textarea"
@@ -117,6 +117,11 @@ const props = defineProps({
 		type: String,
 		default: ""
 	},
+	// 占位符样式
+	placeholderStyle: {
+		type: String,
+		default: ""
+	},
 	// 最大输入长度
 	maxlength: {
 		type: Number,
@@ -145,7 +150,7 @@ const props = defineProps({
 	// 高度
 	height: {
 		type: [Number, String],
-		default: 120
+		default: 70
 	},
 	// 是否自动增高
 	autoHeight: {
@@ -244,28 +249,41 @@ type PassThrough = {
 const pt = computed(() => parsePt<PassThrough>(props.pt));
 
 // 字号
-const { ptClassName, getSize } = useSize(() => pt.value.inner?.className ?? "");
+const { ptClassName, toScale } = useSize(() => pt.value.inner?.className ?? "");
+
+// 字号
+const fontSize = computed(() => toScale(14) + "px");
 
 // 文本框样式
 const textareaStyle = computed(() => {
 	const style = {
-		height: parseRpx(props.height)
+		height: getUnit(props.height)
 	};
 
 	// 字号
-	const fontSize = getSize(null);
-	if (fontSize != null) {
-		style["fontSize"] = fontSize;
-	}
+	style["fontSize"] = fontSize.value;
 
 	return style;
+});
+
+// 占位符样式
+const placeholderStyle = computed(() => {
+	return `font-size: ${fontSize.value}; color: ${getColor("surface-400")}; ${props.placeholderStyle}`;
 });
 
 // 绑定值
 const value = ref(props.modelValue);
 
-// 是否聚焦
+// 是否聚焦（样式作用）
 const isFocus = ref<boolean>(props.autofocus);
+
+// 是否聚焦（输入框作用）
+const isFocusing = ref<boolean>(props.autofocus);
+
+// 点击事件
+function onTap() {
+	isFocus.value = true;
+}
 
 // 获取焦点事件
 function onFocus(e: UniTextareaFocusEvent) {
@@ -312,22 +330,13 @@ function onLineChange(e: UniTextareaLineChangeEvent) {
 	emit("linechange", e);
 }
 
-// 点击事件
-function onTap() {
-	if (isDisabled.value) {
-		return;
-	}
-
-	isFocus.value = true;
-}
-
 // 聚焦方法
 function focus() {
 	setTimeout(() => {
-		isFocus.value = false;
+		isFocusing.value = false;
 
 		nextTick(() => {
-			isFocus.value = true;
+			isFocusing.value = true;
 		});
 	}, 0);
 }
@@ -349,7 +358,7 @@ defineExpose({
 .cl-textarea {
 	@apply flex flex-row items-center bg-white;
 	@apply rounded-lg;
-	padding: 16rpx 20rpx;
+	padding: 8px 10px;
 	transition-property: border-color, background-color;
 	transition-duration: 0.2s;
 
@@ -360,7 +369,7 @@ defineExpose({
 	&__inner {
 		@apply h-full text-surface-700;
 		flex: 1;
-		font-size: 28rpx;
+		font-size: 14px;
 
 		&.is-dark {
 			@apply text-white;
@@ -369,7 +378,7 @@ defineExpose({
 
 	&__icon {
 		@apply flex items-center justify-center h-full;
-		padding-left: 20rpx;
+		padding-left: 10px;
 	}
 
 	&--border {

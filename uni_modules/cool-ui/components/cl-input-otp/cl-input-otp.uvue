@@ -58,9 +58,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref, watch, type PropType, type Ref } from "vue";
+import { computed, nextTick, onMounted, ref, watch, type PropType } from "vue";
 import type { ClInputType, PassThroughProps } from "../../types";
-import { createAnimation, isDark, isEmpty, last, parsePt } from "@/cool";
+import { AnimationEngine, createAnimation, isEmpty, last, parsePt, isDark } from "@/.cool";
 
 defineOptions({
 	name: "cl-input-otp"
@@ -159,6 +159,9 @@ const list = computed<string[]>(() => {
 	return arr;
 });
 
+// 光标动画引擎
+let animationEngine: AnimationEngine | null = null;
+
 /**
  * 光标动画
  */
@@ -171,7 +174,11 @@ async function onCursor() {
 
 	// 开始动画
 	// #ifdef APP
-	createAnimation(last(cursorRef.value), {
+	if (animationEngine != null) {
+		animationEngine!.stop();
+	}
+
+	animationEngine = createAnimation(last(cursorRef.value), {
 		duration: 600,
 		loop: -1,
 		alternate: true
@@ -227,15 +234,19 @@ onMounted(() => {
 
 	&__list {
 		@apply flex flex-row relative;
-		margin: 0 -10rpx;
+		margin: 0 -5px;
+		// #ifdef APP-IOS
+		padding-bottom: 0.05px;
+		// #endif
 	}
 
 	&__item {
 		@apply flex flex-row items-center justify-center duration-100;
-		@apply border border-solid border-surface-200 rounded-lg bg-white;
-		height: 80rpx;
-		width: 80rpx;
-		margin: 0 10rpx;
+		@apply border border-solid border-surface-200 rounded-lg;
+		background-color: #fff;
+		height: 40px;
+		width: 40px;
+		margin: 0 5px;
 
 		&.is-disabled {
 			@apply bg-surface-100 opacity-70;
@@ -252,12 +263,32 @@ onMounted(() => {
 		&.is-active {
 			@apply border-primary-500;
 		}
+
+		// #ifdef APP-HARMONY
+		@apply border-none bg-surface-50;
+
+		&.is-active {
+			@apply bg-surface-100;
+		}
+
+		&.is-dark {
+			@apply bg-surface-700;
+
+			&.is-active {
+				@apply bg-surface-600;
+			}
+
+			&.is-disabled {
+				@apply opacity-70;
+			}
+		}
+		// #endif
 	}
 
 	&__cursor {
 		@apply absolute bg-primary-500;
-		width: 2rpx;
-		height: 24rpx;
+		width: 1px;
+		height: 12px;
 
 		// #ifndef APP
 		animation: blink 1s infinite;
