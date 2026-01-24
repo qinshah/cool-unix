@@ -1,3 +1,23 @@
+# 分支(build)说明/构建说明
+
+自己用于构建安装包的
+
+## 从零开始运行到鸿蒙
+
+1. npm install
+
+2. 先在HBuilder中成功运行到鸿蒙，之后可用DevEco Studio修改unpackage/dist/dev/app-harmony的build-profile.json5
+
+3. 为防止HBuilder运行后覆盖，把修改后的配置复制到harmony-configs/build-profile.json5
+
+## 运行到开源鸿蒙
+
+除开从零开始运行到鸿蒙的步骤，还需以下步骤
+
+1. 使用harmony-configs/开鸿build-profile.json5中的配置
+
+2. DevEco运行后把报错中不支持的代码都注释掉，这些api是华为鸿蒙专有的，开源鸿蒙不支持，好像主要是分享能力
+
 <div align="center">
   
 # 🚀 Cool Unix

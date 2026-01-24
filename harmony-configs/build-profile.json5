@@ -1,0 +1,82 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "/Users/qshh/.ohos/config/default_app-harmony_-WARxA-bVOSbFKxFWghmqfYjoSAZdDOjK7XFP9dCc-k=.cer",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001B54CA8AFCD9E6C5626C117802234FF22FB60CF0A009BE78B0E355E401FAA8D8A8F5CE98F8F572F4",
+          "profile": "/Users/qshh/.ohos/config/default_app-harmony_-WARxA-bVOSbFKxFWghmqfYjoSAZdDOjK7XFP9dCc-k=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "/Users/qshh/.ohos/config/default_app-harmony_-WARxA-bVOSbFKxFWghmqfYjoSAZdDOjK7XFP9dCc-k=.p12",
+          "storePassword": "0000001BBA2C30788783DA3EE65DADF85676DD13AA1783B87724AD0C5779DCA560A5206C9434C19F8A9DE3"
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "compatibleSdkVersion": "5.0.1(13)",
+        "compatibleSdkVersionStage": "beta6",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      },
+      {
+        "name": "release",
+        "signingConfig": "release",
+        "compatibleSdkVersion": "5.0.1(13)",
+        "compatibleSdkVersionStage": "beta6",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug"
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "uni_modules__cool_open_web",
+      "srcPath": "./uni_modules/cool-open-web"
+    },
+    {
+      "name": "uni_modules__cool_share",
+      "srcPath": "./uni_modules/cool-share"
+    },
+    {
+      "name": "uni_modules__cool_vibrate",
+      "srcPath": "./uni_modules/cool-vibrate"
+    },
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default",
+            "release"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -50,18 +50,8 @@
     },
     "app-harmony" : {
         "distribute" : {
-            "bundleName" : "com.qshh.free_book",
-            "signingConfigs" : {
-                "default" : {
-                    "certpath" : "/Users/qshh/Library/Application Support/HBuilder X/extensions/launcher/agc-certs/1756566600231.cer",
-                    "keyAlias" : "debugKey",
-                    "keyPassword" : "0000001B1B4059D3EF176C60B76599D79A41D8B023FAE6238DF00562F5A16C2B82971D2BCF3E41D88305B9",
-                    "profile" : "/Users/qshh/Library/Application Support/HBuilder X/extensions/launcher/agc-certs/1763023435338.p7b",
-                    "signAlg" : "SHA256withECDSA",
-                    "storeFile" : "/Users/qshh/Library/Application Support/HBuilder X/extensions/launcher/agc-certs/1756566600231.p12",
-                    "storePassword" : "0000001B1B4059D3EF176C60B76599D79A41D8B023FAE6238DF00562F5A16C2B82971D2BCF3E41D88305B9"
-                }
-            },
+            "bundleName" : "com.cool.unix",
+            "signingConfigs" : {},
             "icons" : {
                 "foreground" : "static/logo2.png",
                 "background" : "static/logo2.png"

@@ -1,0 +1,83 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "material": {
+          "certpath": "/Users/qshh/.ohos/config/openharmony/default_app-harmony_-WARxA-bVOSbFKxFWghmqfYjoSAZdDOjK7XFP9dCc-k=.cer",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001B74A756616B3C33CD9AFEA4098F52B3B73710AAC1A88A8B8CA94607CF21A1E03ECDCB9FB7C96AD6",
+          "profile": "/Users/qshh/.ohos/config/openharmony/default_app-harmony_-WARxA-bVOSbFKxFWghmqfYjoSAZdDOjK7XFP9dCc-k=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "/Users/qshh/.ohos/config/openharmony/default_app-harmony_-WARxA-bVOSbFKxFWghmqfYjoSAZdDOjK7XFP9dCc-k=.p12",
+          "storePassword": "0000001B8F5CFE295A494D84E03185CBCE1B6A7C76ACBBC9C8DC0980EA03C2142E0FA8EBAFD8C3F708BC83"
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "compileSdkVersion": 20,
+        "compatibleSdkVersion": 20,
+        "compatibleSdkVersionStage": "beta6",
+        "runtimeOS": "OpenHarmony",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      },
+      {
+        "name": "release",
+        "signingConfig": "release",
+        "compileSdkVersion": 15,
+        "compatibleSdkVersion": 15,
+        "compatibleSdkVersionStage": "beta6",
+        "runtimeOS": "OpenHarmony",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug"
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "uni_modules__cool_open_web",
+      "srcPath": "./uni_modules/cool-open-web"
+    },
+    {
+      "name": "uni_modules__cool_share",
+      "srcPath": "./uni_modules/cool-share"
+    },
+    {
+      "name": "uni_modules__cool_vibrate",
+      "srcPath": "./uni_modules/cool-vibrate"
+    },
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default",
+            "release"
+          ]
+        }
+      ]
+    }
+  ]
+}
